@@ -247,6 +247,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: 'Deployed Flask NLP & Model Evaluation App',
     category: 'nlp-ml',
     categoryDisplay: 'NLP · Machine Learning · Flask · Render',
+    isFlagship: true,
     description:
       'Developed and deployed a Flask-based web application on Render to classify messages as Spam or Ham using Natural Language Processing and comparative ML modeling.',
     features: [
@@ -266,6 +267,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: 'Full-Stack Web, TiDB & AI Assistant Platform',
     category: 'fullstack-ai',
     categoryDisplay: 'Full-Stack Engineering · TiDB · AI Assistant',
+    isFlagship: true,
     description:
       'Developed and deployed a full-stack smart parking management application using PHP, HTML, CSS, JavaScript, and TiDB with map navigation and an integrated AI assistant.',
     features: [

@@ -34,7 +34,7 @@ export default function ProjectsSection() {
   const filteredProjects =
     filter === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter((p) => p.category === filter);
 
-  const flagship = filteredProjects.find((p) => p.isFlagship);
+  const spotlightProjects = filteredProjects.filter((p) => p.isFlagship);
   const secondaryProjects = filteredProjects.filter((p) => !p.isFlagship);
 
   const openProjectCertificate = (project: ProjectItem) => {
@@ -95,30 +95,31 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Flagship Spotlight Card (CodeGuard) */}
-        {flagship && (
+        {/* Full-Width Spotlight Cards (CodeGuard, MailGuard, SmartPark) */}
+        {spotlightProjects.map((project, idx) => (
           <motion.article
+            key={project.id}
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 rounded-2xl border border-blue-500/35 bg-gradient-to-br from-[#0B1224] via-[#090F1E] to-[#0D1326] p-6 sm:p-8 shadow-[0_0_50px_rgba(37,99,235,0.12)]"
+            transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.18), ease: [0.16, 1, 0.3, 1] }}
+            className="mb-8 last:mb-0 rounded-2xl border border-blue-500/35 bg-gradient-to-br from-[#0B1224] via-[#090F1E] to-[#0D1326] p-6 sm:p-8 shadow-[0_0_50px_rgba(37,99,235,0.12)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-between">
                 <div>
                   <p className="text-xs font-semibold text-cyan-300 tracking-wide mb-2">
-                    Flagship Project · {flagship.categoryDisplay}
+                    Featured Project · {project.categoryDisplay}
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    {flagship.title}
+                    {project.title}
                   </h3>
                   <p className="mt-3 text-base text-slate-300 leading-relaxed">
-                    {flagship.description}
+                    {project.description}
                   </p>
 
                   <ul className="mt-5 space-y-2.5">
-                    {flagship.features.map((feat) => (
+                    {project.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-300">
                         <CheckCircle2
                           className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"
@@ -132,10 +133,10 @@ export default function ProjectsSection() {
 
                 <div className="mt-7 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono-code text-slate-400">
-                    {flagship.tags.map((tag, i) => (
+                    {project.tags.map((tag, i) => (
                       <span key={tag} className="inline-flex items-center gap-2">
                         <span className="text-slate-200">{tag}</span>
-                        {i < flagship.tags.length - 1 && (
+                        {i < project.tags.length - 1 && (
                           <span aria-hidden="true" className="text-slate-600">
                             ·
                           </span>
@@ -144,19 +145,34 @@ export default function ProjectsSection() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    {project.liveDemoUrl && (
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Live Demo</span>
+                      </a>
+                    )}
                     <a
-                      href={flagship.repoUrl || PROFILE_CONFIG.githubUrl}
+                      href={project.repoUrl || PROFILE_CONFIG.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                        project.liveDemoUrl
+                          ? 'text-slate-100 bg-slate-900 hover:bg-slate-800 border border-slate-700'
+                          : 'text-white bg-blue-600 hover:bg-blue-500'
+                      }`}
                     >
                       <Github className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>GitHub</span>
                     </a>
                     <button
                       type="button"
-                      onClick={() => setActiveProject(flagship)}
+                      onClick={() => setActiveProject(project)}
                       className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-medium text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                     >
                       <span>Project Overview</span>
@@ -167,11 +183,11 @@ export default function ProjectsSection() {
               </div>
 
               <div className="lg:col-span-6 flex items-stretch">
-                <ProjectVisuals visualType={flagship.visualType} />
+                <ProjectVisuals visualType={project.visualType} />
               </div>
             </div>
           </motion.article>
-        )}
+        ))}
 
         {/* Secondary Projects Grid */}
         {secondaryProjects.length > 0 && (
